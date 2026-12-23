@@ -8,15 +8,16 @@
 <body><main>
 <small>MESA DE REYES: CONQUIÁN</small>
 <h1>Política de privacidad</h1>
-<p>Última actualización: 14 de diciembre de 2026</p>
+<p>Última actualización: 23 de diciembre de 2026</p>
 <p>Esta política describe el tratamiento de datos en <strong>Mesa de Reyes: Conquián</strong> (paquete Android <code>com.fz.mesadereyes</code>), un juego de naipes desarrollado por FZ. Para consultas de privacidad puedes escribir a <a href="mailto:fran19905@gmail.com">fran19905@gmail.com</a>.</p>
 
 <h2>Resumen</h2>
 <ul>
-<li>No pedimos cuenta ni registro, no mostramos publicidad y no usamos herramientas de analítica ni de seguimiento.</li>
+<li>No pedimos registro, correo ni teléfono, no mostramos publicidad y no usamos herramientas de analítica ni de seguimiento.</li>
+<li>Si aceptas aparecer en «Jugadores en línea», se guarda en Firebase (Google) un identificador anónimo junto con tu nombre de jugador, tus insignias y tu estado, para que otros jugadores puedan verte y retarte. Puedes borrarlo cuando quieras desde la aplicación.</li>
 <li>Las monedas y los bienes del juego son <strong>ficticios</strong>: no se compran con dinero real, no se retiran y no tienen valor fuera del juego.</li>
 <li>Tus partidas, monedas y ajustes se guardan en tu teléfono.</li>
-<li>Para jugar con otras personas, la aplicación se conecta con su teléfono; por Internet usa un servidor que solo presenta a los teléfonos y no guarda tus datos.</li>
+<li>Para jugar con otras personas, la aplicación se conecta con su teléfono; por Internet usa un servidor que solo presenta a los teléfonos y no guarda tus datos. Tus cartas, jugadas y monedas nunca salen de los teléfonos de la mesa.</li>
 <li>El chat de voz es opcional, va directo entre los teléfonos y nunca se graba.</li>
 </ul>
 
@@ -30,20 +31,34 @@
 <p>Para que dos teléfonos se encuentren por Internet, la aplicación se conecta a un servidor de señalización operado por el desarrollador. Ese servidor recibe, mientras la sala está abierta: tu dirección IP, el nombre de jugador que muestras en la mesa, el código de la sala, un identificador temporal de la conexión y los datos técnicos necesarios para conectar los teléfonos (direcciones de red y parámetros de conexión). Estos datos se mantienen solo en memoria, no se guardan en disco y se descartan al cerrarse la sala (como máximo a las 3 horas). El servidor solo conserva contadores agregados sin datos personales (por ejemplo, cuántas salas se crearon). Las cartas, las jugadas y las apuestas <strong>no pasan por el servidor</strong>.</p>
 <p>La partida viaja directo y cifrada entre los teléfonos (WebRTC). En una conexión directa, el otro jugador puede ver tu dirección IP como parte técnica de la conexión. Para descubrir la ruta de red se usan servidores STUN públicos de Google (<code>stun.l.google.com</code>), que reciben tu dirección IP. Si no es posible conectar directo y hay un servidor de respaldo (TURN) disponible, el tráfico cifrado puede pasar por él sin que pueda leerlo.</p>
 
+<h2 id="en-linea">Jugadores en línea (Firebase)</h2>
+<p>La sección «Jugadores en línea» permite ver quién está conectado, retar a otros jugadores y buscar un rival. Es opcional: la aplicación no se conecta a este servicio hasta que aceptas aparecer en línea, y solo mientras la aplicación está abierta en pantalla. Usa Firebase, un servicio de Google (Firebase Authentication, Realtime Database y App Check).</p>
+<p>Mientras estás conectado se guardan:</p>
+<ul>
+<li>Un <strong>identificador anónimo</strong> creado por Firebase Authentication. No incluye tu correo, tu número ni tu cuenta de Google.</li>
+<li>Tu <strong>presencia</strong>: el nombre de jugador que elegiste (o «Jugador» y un número si no elegiste uno), hasta tres insignias del juego, tu estado (disponible, jugando o no molestar), tu baraja preferida y la hora en que te conectaste. La ven los demás jugadores conectados.</li>
+<li>Los <strong>retos</strong> que envías o recibes y tu lugar en la espera de «Buscar rival»: tu nombre, tus insignias, tu baraja, el código de la sala y la hora. Solo los ve la persona retada.</li>
+<li>Los <strong>reportes</strong> que envías sobre otro jugador: tu identificador anónimo, el del jugador reportado, su nombre, el motivo elegido y la hora. Los revisa el desarrollador para moderar nombres y comportamientos. No incluyen cartas, jugadas, mensajes ni voz.</li>
+</ul>
+<p>La presencia, los retos y la espera se borran automáticamente cuando cierras la aplicación, la pasas a segundo plano o te desconectas. Los nombres que el filtro considera ofensivos no se muestran a otros jugadores. Puedes ocultarte («Aparecer en línea»), evitar retos («No molestar»), bloquear y reportar jugadores. El bloqueo se guarda solo en tu teléfono.</p>
+<p>Firebase App Check usa Play Integrity, de Google, para comprobar que las conexiones vienen de la aplicación original instalada desde Google Play. Google trata esos datos técnicos del dispositivo según su <a href="https://policies.google.com/privacy?hl=es">política de privacidad</a>. Los datos de Firebase se alojan en servidores de Google en Estados Unidos.</p>
+
 <h2>Micrófono y chat de voz</h2>
 <p>El chat de voz solo está disponible en las partidas por Internet y es opcional. El permiso del micrófono se pide únicamente cuando eliges «Hablar y escuchar», y el micrófono solo está activo en ese modo. La voz se transmite directo y cifrada al otro teléfono de la mesa; <strong>no se graba, no se almacena y no la recibe el desarrollador</strong>. Si niegas el permiso, puedes seguir jugando y escuchar a tu rival.</p>
 
 <h2>Con quién se comparten los datos</h2>
-<p>No vendemos ni compartimos tus datos con fines publicitarios. Los únicos terceros que intervienen son Google (servicios de Google Play y servidores STUN) y el proveedor de alojamiento del servidor de señalización, solo para que la conexión funcione.</p>
+<p>No vendemos ni compartimos tus datos con fines publicitarios. Los únicos terceros que intervienen son Google (servicios de Google Play, servidores STUN y Firebase) y el proveedor de alojamiento del servidor de señalización, solo para que la conexión funcione. Tu nombre, tus insignias y tu estado los ven los demás jugadores conectados porque así funciona «Jugadores en línea».</p>
 
 <h2>Niños</h2>
 <p>La aplicación no está dirigida a niños menores de 13 años y no recopila a sabiendas datos personales de ellos.</p>
 
 <h2>Conservación y eliminación</h2>
-<p>Los datos locales permanecen en tu dispositivo hasta que los cambies, borres los datos de la aplicación o la desinstales. Los datos del servidor de señalización se descartan al cerrarse la sala. Si nos escribes por correo, usaremos los datos que nos des solo para responderte; puedes pedir su eliminación en la dirección indicada.</p>
+<p>Los datos locales permanecen en tu dispositivo hasta que los cambies, borres los datos de la aplicación o la desinstales. Los datos del servidor de señalización se descartan al cerrarse la sala. La presencia, los retos y la espera en Firebase se borran al desconectarte. El identificador anónimo se conserva hasta que lo borres. Los reportes se conservan hasta revisarlos y como máximo 12 meses. Si nos escribes por correo, usaremos los datos que nos des solo para responderte; puedes pedir su eliminación en la dirección indicada.</p>
+<h2 id="borrar">Cómo borrar tus datos en línea</h2>
+<p>En la aplicación, entra a <strong>Jugar por Internet</strong> y toca <strong>Borrar mis datos en línea</strong>. Se borran tu presencia, tus retos, tu lugar en la espera y tu identificador anónimo de Firebase, y en tu teléfono se borran también tus bloqueados y rivales recientes. Tus monedas ficticias, bienes y progreso no cambian. Los reportes que hayas enviado se conservan hasta revisarlos, pero quedan ligados a un identificador que ya no corresponde a ninguna cuenta. Si ya no tienes la aplicación, escríbenos a <a href="mailto:fran19905@gmail.com">fran19905@gmail.com</a> y borraremos lo que podamos identificar.</p>
 
 <h2>Seguridad</h2>
-<p>Las conexiones entre teléfonos por Internet van cifradas (DTLS/SRTP) y la conexión con el servidor de señalización usa cifrado TLS. Los datos locales se guardan con los mecanismos de almacenamiento de Android. Te recomendamos proteger el acceso a tu dispositivo y mantenerlo actualizado.</p>
+<p>Las conexiones entre teléfonos por Internet van cifradas (DTLS/SRTP) y las conexiones con el servidor de señalización y con Firebase usan cifrado TLS. Las reglas de seguridad de Firebase solo permiten que cada jugador escriba su propia presencia y sus propios retos, y nadie puede leer los reportes desde la aplicación. Los datos locales se guardan con los mecanismos de almacenamiento de Android. Te recomendamos proteger el acceso a tu dispositivo y mantenerlo actualizado.</p>
 
 <h2>Cambios en esta política</h2>
 <p>Podemos actualizar esta política para reflejar cambios en la aplicación. La versión vigente se publicará en esta página con su fecha de actualización.</p>
